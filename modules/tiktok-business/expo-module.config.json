@@ -1,0 +1,9 @@
+{
+  "platforms": ["apple", "android", "web"],
+  "apple": {
+    "modules": ["TiktokBusinessModule"]
+  },
+  "android": {
+    "modules": ["expo.modules.tiktokbusiness.TiktokBusinessModule"]
+  }
+}

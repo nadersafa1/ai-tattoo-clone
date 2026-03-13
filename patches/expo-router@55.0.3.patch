@@ -1,0 +1,22 @@
+diff --git a/build/native-tabs/NativeBottomTabsNavigator.js b/build/native-tabs/NativeBottomTabsNavigator.js
+index 3eab9adbe215bb80c15073e197b075e93b2d9c31..7d002126aee3f505906eb08dc7abe1e0d636bdff 100644
+--- a/build/native-tabs/NativeBottomTabsNavigator.js
++++ b/build/native-tabs/NativeBottomTabsNavigator.js
+@@ -39,6 +39,7 @@ exports.NativeTabsNavigator = NativeTabsNavigator;
+ exports.NativeTabsNavigatorWrapper = NativeTabsNavigatorWrapper;
+ const native_1 = require("@react-navigation/native");
+ const react_1 = __importStar(require("react"));
++const Haptics = __importStar(require("expo-haptics"));
+ const NativeBottomTabsRouter_1 = require("./NativeBottomTabsRouter");
+ const NativeTabTrigger_1 = require("./NativeTabTrigger");
+ const NativeTabsView_1 = require("./NativeTabsView");
+@@ -101,6 +102,9 @@ function NativeTabsNavigator({ children, backBehavior = defaultBackBehavior, lab
+     }
+     const focusedIndex = visibleFocusedTabIndex >= 0 ? visibleFocusedTabIndex : 0;
+     const onTabChange = (0, react_1.useCallback)((tabKey) => {
++        if (process.env.EXPO_OS === 'ios') {
++          Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light);
++        }
+         const descriptor = descriptors[tabKey];
+         const route = descriptor.route;
+         navigation.emit({
